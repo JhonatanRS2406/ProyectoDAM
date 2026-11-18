@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="color_primario">#1E3A8A</color>
+    <color name="color_primario_oscuro">#172554</color>
+    <color name="color_secundario">#0D9488</color>
+    <color name="color_secundario_oscuro">#0F766E</color>
+
+    <color name="fondo_pantalla">#F8FAFC</color>
+    <color name="fondo_tarjeta">#FFFFFF</color>
+    <color name="fondo_reverso_tarjeta">#EFF6FF</color>
+
+    <color name="texto_principal">#0F172A</color>
+    <color name="texto_secundario">#475569</color>
+    <color name="texto_blanco">#FFFFFF</color>
+    <color name="borde_suave">#CBD5E1</color>
+
+    <color name="srs_otra_vez">#DC2626</color>
+    <color name="srs_dificil">#D97706</color>
+    <color name="srs_bien">#2563EB</color>
+    <color name="srs_facil">#16A34A</color>
 </resources>

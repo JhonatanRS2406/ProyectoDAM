@@ -1,3 +1,96 @@
 <resources>
     <string name="app_name">Tarea4</string>
+
+    Titulos
+    <string name="titulo_inicio">Panel de Aprendizaje SRS</string>
+    <string name="titulo_registro">Perfil del Estudiante</string>
+    <string name="titulo_configuracion">Parámetros de Estudio SRS</string>
+    <string name="titulo_lista_tarjetas">Mazo de Vocabulario</string>
+    <string name="titulo_detalle_tarjeta">Repaso</string>
+
+    Menu
+    <string name="menu_mazo">Practicar Con Tarjetas</string>
+    <string name="menu_registro">Perfil de Usuario</string>
+    <string name="menu_configuracion">Configurar Dificultad</string>
+
+    Pantalla Principal
+    <string name="bienvenida_titulo">Aprender un nuevo idioma</string>
+    <string name="bienvenida_subtitulo">Sistema de repetición espaciada, tarjetas interactivas y ejercicios de escucha.</string>
+    <string name="resumen_racha_label">Racha actual de estudio</string>
+    <string name="resumen_racha_valor">7 días consecutivos</string>
+    <string name="resumen_pendientes_label">Tarjetas programadas hoy</string>
+    <string name="resumen_pendientes_valor">6 tarjetas listas para repaso</string>
+    <string name="btn_ir_mazo">Iniciar Sesión de Tarjetas</string>
+    <string name="btn_ir_registro">Registrar Perfil de Estudiante</string>
+    <string name="btn_ir_configuracion">Ajustar Dificultad y Audio</string>
+
+    Registrar Usuaio
+    <string name="subtitulo_form_registro">Configura tus datos</string>
+    <string name="lbl_nombre_estudiante">Nombre completo</string>
+    <string name="hint_nombre_estudiante">Ej. Jhonatan Rucabado</string>
+    <string name="lbl_correo_estudiante">Correo electrónico</string>
+    <string name="hint_correo_estudiante">Ej. 2020210349@udh.edu.pe</string>
+    <string name="lbl_idioma_destino">Idioma a aprender</string>
+    <string name="lbl_nivel_idioma">Nivel inicial de dominio</string>
+    <string name="rb_nivel_basico">Básico (A1 - A2)</string>
+    <string name="rb_nivel_intermedio">Intermedio (B1 - B2)</string>
+    <string name="rb_nivel_avanzado">Avanzado (C1)</string>
+    <string name="sw_notificacion_diaria">Activar recordatorio diario de estudio</string>
+    <string name="btn_guardar_registro">Validar y Registrar</string>
+
+    Configurar Estudio
+    <string name="subtitulo_form_config">Personaliza el algoritmo de repetición espaciada</string>
+    <string name="lbl_meta_tarjetas">Meta diaria de tarjetas nuevas</string>
+    <string name="hint_meta_tarjetas">Ingrese cantidad entre 5 y 50</string>
+    <string name="lbl_categoria_mazo">Mazo temático prioritario</string>
+    <string name="lbl_dificultad_srs">Exigencia del algoritmo SRS</string>
+    <string name="rb_dif_relajado">Relajado (intervalos amplios)</string>
+    <string name="rb_dif_estandar">Estándar (equilibrado)</string>
+    <string name="rb_dif_intensivo">Intensivo (repaso frecuente)</string>
+    <string name="lbl_modulos_complementarios">Módulos de práctica</string>
+    <string name="cb_ejercicios_escucha">Incluir ejercicios de escucha (audio)</string>
+    <string name="cb_modo_offline">Habilitar descarga para modo offline</string>
+    <string name="sw_priorizar_vencidas">Priorizar tarjetas vencidas al iniciar sesión</string>
+    <string name="btn_guardar_config">Aplicar Configuración</string>
+
+    Idiomas
+    <string-array name="idiomas_array">
+        <item>Inglés</item>
+        <item>Francés</item>
+        <item>Alemán</item>
+        <item>Portugués</item>
+        <item>Japonés</item>
+    </string-array>
+
+    Mazos
+    <string-array name="mazos_array">
+        <item>Vocabulario Primordial</item>
+        <item>Tecnología e Ingeniería</item>
+        <item>Viajes y Conversación</item>
+        <item>Verbos Frecuentes</item>
+    </string-array>
+
+    Detalles
+    <string name="subtitulo_lista_tarjetas">Pulsa una tarjeta para iniciar la práctica interactiva</string>
+    <string name="etiqueta_anverso">TÉRMINO (ANVERSO)</string>
+    <string name="etiqueta_reverso">SIGNIFICADO (REVERSO)</string>
+    <string name="reverso_oculto_mensaje">Pulsa "Voltear" para revelar la traducción</string>
+    <string name="btn_voltear_tarjeta">Voltear Tarjeta</string>
+    <string name="btn_reproducir_audio">Reproducir Pronunciación </string>
+    <string name="lbl_evaluacion_srs">Evalúa tu nivel de retención:</string>
+    <string name="btn_srs_otra_vez">Otra vez</string>
+    <string name="btn_srs_dificil">Difícil</string>
+    <string name="btn_srs_bien">Bien</string>
+    <string name="btn_srs_facil">Fácil</string>
+
+    Mensajes
+    <string name="error_campo_vacio">Este campo es obligatorio</string>
+    <string name="error_correo_invalido">Ingrese un correo electrónico válido</string>
+    <string name="error_seleccione_nivel">Seleccione un nivel de dominio</string>
+    <string name="error_acepte_privacidad">Debe aceptar la política de privacidad para continuar</string>
+    <string name="error_seleccione_dificultad">Seleccione la exigencia del algoritmo SRS</string>
+    <string name="msg_registro_valido">Formulario validado: perfil listo </string>
+    <string name="msg_config_valida">Parámetros SRS validados correctamente </string>
+    <string name="msg_audio_reproduciendo">Reproduciendo pronunciación de ejemplo</string>
+    <string name="msg_calificacion_registrada">Retención evaluada. Próximo intervalo calculado.</string>
 </resources>
