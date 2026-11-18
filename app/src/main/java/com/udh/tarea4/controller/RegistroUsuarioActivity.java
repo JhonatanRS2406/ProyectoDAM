@@ -10,7 +10,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.udh.tarea4.R;
 
-public class RegistroUsuarioAcrivity extends AppCompatActivity {
+public class RegistroUsuarioActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
