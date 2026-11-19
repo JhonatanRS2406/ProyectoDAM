@@ -93,4 +93,32 @@
     <string name="msg_config_valida">Parámetros SRS validados correctamente </string>
     <string name="msg_audio_reproduciendo">Reproduciendo pronunciación de ejemplo</string>
     <string name="msg_calificacion_registrada">Retención evaluada. Próximo intervalo calculado.</string>
+
+    <string name="titulo_agregar_tarjeta">Nueva Tarjeta</string>
+    <string name="subtitulo_agregar_tarjeta">Registrar tarjeta en la base de datos</string>
+    <string name="lbl_nuevo_termino">Término (Anverso)</string>
+    <string name="hint_nuevo_termino">Ej. Resilience</string>
+    <string name="lbl_nuevo_significado">Significado (Reverso)</string>
+    <string name="hint_nuevo_significado">Ej. Resiliencia</string>
+    <string name="lbl_nueva_transcripcion">Pronunciación (opcional)</string>
+    <string name="hint_nueva_transcripcion">Ej. /ri-zi-liens/</string>
+    <string name="lbl_nuevo_ejemplo">Ejemplo de uso (opcional)</string>
+    <string name="hint_nuevo_ejemplo">Ej. Digital resilience is important.</string>
+    <string name="lbl_nuevo_nivel">Nivel de dificultad</string>
+    <string name="btn_guardar_tarjeta">Guardar Tarjeta</string>
+    <string name="btn_nueva_tarjeta_lista">+ Agregar Nueva Tarjeta</string>
+    <string name="msg_tarjeta_guardada">Tarjeta guardada correctamente</string>
+    <string name="msg_perfil_guardado">Perfil guardado correctamente</string>
+    <string name="msg_config_guardada">Configuración guardada</string>
+    <string name="texto_hola">Hola,</string>
+    <string name="texto_dias_racha">días de racha | Hoy:</string>
+    <string name="texto_total_tarjetas">tarjetas en mazo | Meta:</string>
+    <string name="texto_proximo_repaso">Próximo repaso en días:</string>
+    <string name="estado_sin_repasar">Tarjeta nueva (sin repasar)</string>
+
+    <string-array name="niveles_array">
+        <item>Básico (A1 - A2)</item>
+        <item>Intermedio (B1 - B2)</item>
+        <item>Avanzado (C1)</item>
+    </string-array>
 </resources>

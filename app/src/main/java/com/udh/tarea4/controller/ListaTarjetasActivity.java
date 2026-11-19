@@ -15,6 +15,7 @@ import java.util.List;
 
 public class ListaTarjetasActivity extends AppCompatActivity {
 
+
     public static final String EXTRA_TERMINO = "extra_termino";
     public static final String EXTRA_SIGNIFICADO = "extra_significado";
     public static final String EXTRA_IDIOMA = "extra_idioma";
