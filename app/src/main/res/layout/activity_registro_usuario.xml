@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_pantalla"
+    android:fillViewport="true"
+    tools:context=".controller.RegistroUsuarioActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/tvSubtituloRegistro"
+            style="@style/TituloSeccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="@string/subtitulo_form_registro" />
+
+
+        <TextView
+            android:id="@+id/tvLabelNombre"
+            style="@style/EtiquetaCampo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/lbl_nombre_estudiante" />
+
+        <EditText
+            android:id="@+id/etNombreEstudiante"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:autofillHints="name"
+            android:hint="@string/hint_nombre_estudiante"
+            android:inputType="textPersonName"
+            android:textColor="@color/texto_principal" />
+
+
+        <TextView
+            android:id="@+id/tvLabelCorreo"
+            style="@style/EtiquetaCampo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/lbl_correo_estudiante" />
+
+        <EditText
+            android:id="@+id/etCorreoEstudiante"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:autofillHints="emailAddress"
+            android:hint="@string/hint_correo_estudiante"
+            android:inputType="textEmailAddress"
+            android:textColor="@color/texto_principal" />
+
+
+        <TextView
+            android:id="@+id/tvLabelIdioma"
+            style="@style/EtiquetaCampo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/lbl_idioma_destino" />
+
+        <Spinner
+            android:id="@+id/spIdiomaDestino"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:entries="@array/idiomas_array" />
+
+
+        <TextView
+            android:id="@+id/tvLabelNivel"
+            style="@style/EtiquetaCampo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/lbl_nivel_idioma" />
+
+        <RadioGroup
+            android:id="@+id/rgNivelIdioma"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbNivelBasico"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/rb_nivel_basico" />
+
+            <RadioButton
+                android:id="@+id/rbNivelIntermedio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/rb_nivel_intermedio" />
+
+            <RadioButton
+                android:id="@+id/rbNivelAvanzado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/rb_nivel_avanzado" />
+        </RadioGroup>
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/swNotificacionDiaria"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:checked="true"
+            android:text="@string/sw_notificacion_diaria" />
+
+
+        <Button
+            android:id="@+id/btnGuardarRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="@color/color_secundario"
+            android:text="@string/btn_guardar_registro"
+            android:textColor="@color/texto_blanco"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>
