@@ -38,7 +38,6 @@ public class RegistroUsuarioActivity extends AppCompatActivity {
         etCorreoEstudiante = findViewById(R.id.etCorreoEstudiante);
         spIdiomaDestino = findViewById(R.id.spIdiomaDestino);
         rgNivelIdioma = findViewById(R.id.rgNivelIdioma);
-        cbPrivacidadDatos = findViewById(R.id.cbPrivacidadDatos);
         swNotificacionDiaria = findViewById(R.id.swNotificacionDiaria);
         btnGuardarRegistro = findViewById(R.id.btnGuardarRegistro);
 
