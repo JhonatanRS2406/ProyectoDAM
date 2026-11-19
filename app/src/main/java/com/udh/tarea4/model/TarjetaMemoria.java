@@ -10,6 +10,9 @@ public class TarjetaMemoria {
     private final String nivelRequerido;
     private final String transcripcionAudio;
     private final String ejemploUso;
+    private int intervaloDias;
+    private double facilidad;
+    private int repeticiones;
 
     public TarjetaMemoria(int idItem, String terminoDelantero, String significadoDorso, String idiomaDestino, String categoriaMazo, String nivelRequerido, String transcripcionAudio, String ejemploUso) {
         this.idItem = idItem;
@@ -20,6 +23,10 @@ public class TarjetaMemoria {
         this.nivelRequerido = nivelRequerido;
         this.transcripcionAudio = transcripcionAudio;
         this.ejemploUso = ejemploUso;
+        this.intervaloDias = 0;
+        this.facilidad = 2.5;
+        this.repeticiones = 0;
+
     }
 
     public int getIdItem() {
@@ -53,4 +60,16 @@ public class TarjetaMemoria {
     public String getEjemploUso() {
         return ejemploUso;
     }
+
+    public int getIntervaloDias() { return intervaloDias; }
+
+    public int getRepeticiones() { return repeticiones; }
+
+    public double getFacilidad() { return facilidad; }
+
+    public void setIntervaloDias(int intervaloDias) { this.intervaloDias = intervaloDias; }
+
+    public void setRepeticiones(int repeticiones) { this.repeticiones = repeticiones; }
+
+    public void setFacilidad(double facilidad) { this.facilidad = facilidad; }
 }
