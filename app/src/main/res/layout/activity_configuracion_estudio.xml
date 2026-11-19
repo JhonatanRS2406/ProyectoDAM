@@ -1,10 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/fondo_pantalla"
+    android:fillViewport="true"
     tools:context=".controller.ConfiguracionEstudioActivity">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/tvSubtituloConfig"
+            style="@style/TituloSeccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="@string/subtitulo_form_config" />
+
+        <TextView
+            android:id="@+id/tvLabelMetaTarjetas"
+            style="@style/EtiquetaCampo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/lbl_meta_tarjetas" />
+
+        <EditText
+            android:id="@+id/etMetaTarjetasDia"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="@string/hint_meta_tarjetas"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:textColor="@color/texto_principal" />
+
+
+        <TextView
+            android:id="@+id/tvLabelCategoriaMazo"
+            style="@style/EtiquetaCampo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/lbl_categoria_mazo" />
+
+        <Spinner
+            android:id="@+id/spCategoriaMazo"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:entries="@array/mazos_array" />
+
+
+        <TextView
+            android:id="@+id/tvLabelDificultadSrs"
+            style="@style/EtiquetaCampo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/lbl_dificultad_srs" />
+
+        <RadioGroup
+            android:id="@+id/rgDificultadSrs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbDifRelajado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/rb_dif_relajado" />
+
+            <RadioButton
+                android:id="@+id/rbDifEstandar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/rb_dif_estandar" />
+
+            <RadioButton
+                android:id="@+id/rbDifIntensivo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/rb_dif_intensivo" />
+        </RadioGroup>
+
+
+        <TextView
+            android:id="@+id/tvLabelModulos"
+            style="@style/EtiquetaCampo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/lbl_modulos_complementarios" />
+
+        <CheckBox
+            android:id="@+id/cbEjerciciosEscucha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="@string/cb_ejercicios_escucha" />
+
+        <CheckBox
+            android:id="@+id/cbModoOffline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/cb_modo_offline" />
+
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/swPriorizarVencidas"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:checked="true"
+            android:text="@string/sw_priorizar_vencidas" />
+
+
+        <Button
+            android:id="@+id/btnGuardarConfig"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="@color/color_primario"
+            android:text="@string/btn_guardar_config"
+            android:textColor="@color/texto_blanco"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>
