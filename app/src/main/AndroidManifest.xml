@@ -45,7 +45,8 @@
         <activity
             android:name=".controller.AgregarTarjetaActivity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustResize"
+            android:parentActivityName=".controller.ListaTarjetasActivity"/>
     </application>
 
 </manifest>

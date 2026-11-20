@@ -37,22 +37,36 @@ public class TarjetaAdapter extends RecyclerView.Adapter<TarjetaAdapter.TarjetaV
 
     @Override
     public void onBindViewHolder(@NonNull TarjetaViewHolder holder, int position) {
-        TarjetaMemoria tarjeta = listaTarjetas.get(position);
+        final TarjetaMemoria tarjeta = listaTarjetas.get(position);
         holder.tvItemTermino.setText(tarjeta.getTerminoDelantero());
         holder.tvItemIdioma.setText(tarjeta.getIdiomaDestino());
-        String detalleMeta = tarjeta.getCategoriaMazo() + " • " + tarjeta.getNivelRequerido();
-        holder.tvItemCategoriaNivel.setText(detalleMeta);
 
-        holder.itemView.setOnClickListener(v -> {
-            if (listener != null) {
-                listener.onTarjetaClick(tarjeta);
+        String estadoRepaso;
+        if (tarjeta.getIntervaloDias() > 0) {
+            estadoRepaso = holder.itemView.getContext().getString(R.string.texto_proximo_repaso) + " " + tarjeta.getIntervaloDias();
+        } else {
+            estadoRepaso = holder.itemView.getContext().getString(R.string.estado_sin_repasar);
+        }
+
+        String info = tarjeta.getCategoriaMazo() + " - " + tarjeta.getNivelRequerido() + "\n" + estadoRepaso;
+        holder.tvItemCategoriaNivel.setText(info);
+
+        holder.itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (listener != null) {
+                    listener.onTarjetaClick(tarjeta);
+                }
             }
         });
     }
 
     @Override
     public int getItemCount() {
-        return listaTarjetas != null ? listaTarjetas.size() : 0;
+        if (listaTarjetas == null) {
+            return 0;
+        }
+        return listaTarjetas.size();
     }
 
     public static class TarjetaViewHolder extends RecyclerView.ViewHolder {

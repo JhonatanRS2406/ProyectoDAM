@@ -5,7 +5,9 @@ import android.os.Bundle;
 import android.content.Intent;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -15,30 +17,79 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.udh.tarea4.R;
+import com.udh.tarea4.model.DatabaseHelper;
+import com.udh.tarea4.model.Preferencias;
 
 public class MainActivity extends AppCompatActivity {
 
     private Button btnIrMazo;
     private Button btnIrRegistro;
     private Button btnIrConfiguracion;
+    private TextView tvBienvenidaTitulo;
+    private TextView tvRachaValor;
+    private TextView tvPendientesValor;
+    private Preferencias prefsManager;
+    private DatabaseHelper dbHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        prefsManager = new Preferencias(this);
+        dbHelper = new DatabaseHelper(this);
+
+        tvBienvenidaTitulo = findViewById(R.id.tvBienvenidaTitulo);
+        tvRachaValor = findViewById(R.id.tvRachaValor);
+        tvPendientesValor = findViewById(R.id.tvPendientesValor);
+
         btnIrMazo = findViewById(R.id.btnIrMazo);
         btnIrRegistro = findViewById(R.id.btnIrRegistro);
         btnIrConfiguracion = findViewById(R.id.btnIrConfiguracion);
 
-        btnIrMazo.setOnClickListener(v ->
-                startActivity(new Intent(MainActivity.this, ListaTarjetasActivity.class)));
+        btnIrMazo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, ListaTarjetasActivity.class));
+            }
+        });
 
-        btnIrRegistro.setOnClickListener(v ->
-                startActivity(new Intent(MainActivity.this, RegistroUsuarioActivity.class)));
+        btnIrRegistro.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, RegistroUsuarioActivity.class));
+            }
+        });
 
-        btnIrConfiguracion.setOnClickListener(v ->
-                startActivity(new Intent(MainActivity.this, ConfiguracionEstudioActivity.class)));
+        btnIrConfiguracion.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, ConfiguracionEstudioActivity.class));
+            }
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        mostrarDatosActualizados();
+    }
+
+    private void mostrarDatosActualizados() {
+        String nombre = prefsManager.getNombreEstudiante();
+        if (!nombre.isEmpty()) {
+            tvBienvenidaTitulo.setText(getString(R.string.texto_hola) + " " + nombre);
+        } else {
+            tvBienvenidaTitulo.setText(R.string.bienvenida_titulo);
+        }
+
+        int racha = prefsManager.getRachaDias();
+        int repasadasHoy = prefsManager.getTarjetasRepasadasHoy();
+        tvRachaValor.setText(racha + " " + getString(R.string.texto_dias_racha) + " " + repasadasHoy);
+
+        int totalTarjetas = dbHelper.contarTarjetas();
+        int meta = prefsManager.getMetaDiaria();
+        tvPendientesValor.setText(totalTarjetas + " " + getString(R.string.texto_total_tarjetas) + " " + meta);
     }
 
     @Override
