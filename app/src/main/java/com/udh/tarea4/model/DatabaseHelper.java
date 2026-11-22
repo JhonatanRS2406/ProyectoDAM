@@ -133,4 +133,27 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.close();
         return total;
     }
+    public int contarTarjetasNuevas() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + TABLA_TARJETAS + " WHERE " + COL_INTERVALO + " = 0", null);
+        int total = 0;
+        if (cursor.moveToFirst()) {
+            total = cursor.getInt(0);
+        }
+        cursor.close();
+        db.close();
+        return total;
+    }
+
+    public int contarTarjetasDominadas() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + TABLA_TARJETAS + " WHERE " + COL_INTERVALO + " >= 4", null);
+        int total = 0;
+        if (cursor.moveToFirst()) {
+            total = cursor.getInt(0);
+        }
+        cursor.close();
+        db.close();
+        return total;
+    }
 }

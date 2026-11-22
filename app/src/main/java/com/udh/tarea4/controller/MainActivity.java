@@ -7,6 +7,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -30,6 +31,8 @@ public class MainActivity extends AppCompatActivity {
     private TextView tvPendientesValor;
     private Preferencias prefsManager;
     private DatabaseHelper dbHelper;
+    private ProgressBar pbMetaDiaria;
+    private TextView tvProgresoMetaTexto;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +45,8 @@ public class MainActivity extends AppCompatActivity {
         tvBienvenidaTitulo = findViewById(R.id.tvBienvenidaTitulo);
         tvRachaValor = findViewById(R.id.tvRachaValor);
         tvPendientesValor = findViewById(R.id.tvPendientesValor);
+        pbMetaDiaria = findViewById(R.id.pbMetaDiaria);
+        tvProgresoMetaTexto = findViewById(R.id.tvProgresoMetaTexto);
 
         btnIrMazo = findViewById(R.id.btnIrMazo);
         btnIrRegistro = findViewById(R.id.btnIrRegistro);
@@ -90,6 +95,10 @@ public class MainActivity extends AppCompatActivity {
         int totalTarjetas = dbHelper.contarTarjetas();
         int meta = prefsManager.getMetaDiaria();
         tvPendientesValor.setText(totalTarjetas + " " + getString(R.string.texto_total_tarjetas) + " " + meta);
+
+        pbMetaDiaria.setMax(meta);
+        pbMetaDiaria.setProgress(repasadasHoy);
+        tvProgresoMetaTexto.setText(repasadasHoy + " de " + meta + " tarjetas repasadas hoy");
     }
 
     @Override
@@ -101,9 +110,17 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
-
         if (id == R.id.action_mazo) {
             startActivity(new Intent(this, ListaTarjetasActivity.class));
+            return true;
+        } else if (id == R.id.action_estadisticas) {
+            startActivity(new Intent(this, EstadisticasActivity.class));
+            return true;
+        } else if (id == R.id.action_quiz) {
+            startActivity(new Intent(this, QuizActivity.class));
+            return true;
+        } else if (id == R.id.action_escritura) {
+            startActivity(new Intent(this, EscrituraActivity.class));
             return true;
         } else if (id == R.id.action_registro) {
             startActivity(new Intent(this, RegistroUsuarioActivity.class));
@@ -112,7 +129,6 @@ public class MainActivity extends AppCompatActivity {
             startActivity(new Intent(this, ConfiguracionEstudioActivity.class));
             return true;
         }
-
         return super.onOptionsItemSelected(item);
     }
 }

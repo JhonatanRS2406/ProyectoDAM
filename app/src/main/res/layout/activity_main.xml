@@ -98,6 +98,24 @@
                     android:textColor="@color/color_primario"
                     android:textSize="18sp"
                     android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/pbMetaDiaria"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:max="10"
+                    android:progress="0" />
+
+                <TextView
+                    android:id="@+id/tvProgresoMetaTexto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="12dp"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="13sp" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 

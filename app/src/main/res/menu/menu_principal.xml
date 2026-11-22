@@ -6,7 +6,20 @@
         android:id="@+id/action_mazo"
         android:title="@string/menu_mazo"
         app:showAsAction="never" />
+    <item
+        android:id="@+id/action_estadisticas"
+        android:title="@string/menu_estadisticas"
+        app:showAsAction="never" />
 
+    <item
+        android:id="@+id/action_quiz"
+        android:title="@string/menu_quiz"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_escritura"
+        android:title="@string/menu_escritura"
+        app:showAsAction="never" />
     <item
         android:id="@+id/action_registro"
         android:title="@string/menu_registro"

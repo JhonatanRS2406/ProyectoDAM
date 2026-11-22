@@ -45,8 +45,20 @@
         <activity
             android:name=".controller.AgregarTarjetaActivity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize"
-            android:parentActivityName=".controller.ListaTarjetasActivity"/>
+            android:parentActivityName=".controller.ListaTarjetasActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".controller.EstadisticasActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".controller.QuizActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".controller.EscrituraActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

@@ -116,6 +116,33 @@
     <string name="texto_proximo_repaso">Próximo repaso en días:</string>
     <string name="estado_sin_repasar">Tarjeta nueva (sin repasar)</string>
 
+
+    <string name="menu_estadisticas">Estadísticas</string>
+    <string name="menu_quiz">Quiz Rápido</string>
+    <string name="menu_escritura">Práctica de Escritura</string>
+
+    <string name="titulo_estadisticas">Estadísticas de Aprendizaje</string>
+    <string name="subtitulo_estadisticas">Resumen real de tu avance en la base de datos</string>
+    <string name="lbl_est_total">Total de tarjetas registradas:</string>
+    <string name="lbl_est_nuevas">Tarjetas nuevas (sin repasar):</string>
+    <string name="lbl_est_aprendizaje">Tarjetas en aprendizaje (1 a 3 días):</string>
+    <string name="lbl_est_dominadas">Tarjetas dominadas (4 días o más):</string>
+    <string name="lbl_est_racha">Racha de estudio actual:</string>
+    <string name="lbl_est_dominio">Porcentaje general de dominio:</string>
+
+    <string name="titulo_quiz">Quiz de Opción Múltiple</string>
+    <string name="subtitulo_quiz">Selecciona el significado correcto de la palabra</string>
+    <string name="btn_siguiente_pregunta">Siguiente Pregunta</string>
+    <string name="msg_quiz_minimo">Necesitas al menos 4 tarjetas en el mazo para iniciar el quiz</string>
+    <string name="msg_respuesta_correcta">¡Correcto! Muy bien.</string>
+    <string name="msg_respuesta_incorrecta">Incorrecto. La respuesta correcta es:</string>
+
+    <string name="titulo_escritura">Práctica de Escritura</string>
+    <string name="subtitulo_escritura">Escribe el término exacto según su significado</string>
+    <string name="lbl_escribe_termino">Escribe la palabra en el idioma indicado:</string>
+    <string name="hint_respuesta_escritura">Escribe aquí tu respuesta</string>
+    <string name="btn_comprobar_respuesta">Comprobar Respuesta</string>
+
     <string-array name="niveles_array">
         <item>Básico (A1 - A2)</item>
         <item>Intermedio (B1 - B2)</item>
