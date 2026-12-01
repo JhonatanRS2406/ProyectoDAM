@@ -1,5 +1,6 @@
 package com.udh.tarea4.controller;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -8,6 +9,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -31,12 +33,21 @@ public class DetalleTarjetaActivity extends AppCompatActivity {
     private Button btnSrsDificil;
     private Button btnSrsBien;
     private Button btnSrsFacil;
+    private Button btnEditarTarjeta;
+    private Button btnEliminarTarjeta;
+
     private int idItem;
+    private String terminoDelantero;
     private String significadoDorso;
+    private String idiomaDestino;
+    private String categoriaMazo;
+    private String nivelRequerido;
+    private String transcripcionAudio;
     private String ejemploUso;
     private int intervaloActual;
     private int repeticionesActuales;
     private boolean reversoVisible = false;
+
     private DatabaseHelper dbHelper;
     private Preferencias prefsManager;
 
@@ -59,6 +70,8 @@ public class DetalleTarjetaActivity extends AppCompatActivity {
         btnSrsDificil = findViewById(R.id.btnSrsDificil);
         btnSrsBien = findViewById(R.id.btnSrsBien);
         btnSrsFacil = findViewById(R.id.btnSrsFacil);
+        btnEditarTarjeta = findViewById(R.id.btnEditarTarjeta);
+        btnEliminarTarjeta = findViewById(R.id.btnEliminarTarjeta);
 
         recibirDatosIntent();
         configurarBotones();
@@ -68,19 +81,19 @@ public class DetalleTarjetaActivity extends AppCompatActivity {
         Intent intent = getIntent();
         if (intent != null) {
             idItem = intent.getIntExtra(ListaTarjetasActivity.EXTRA_ID, -1);
-            String termino = intent.getStringExtra(ListaTarjetasActivity.EXTRA_TERMINO);
+            terminoDelantero = intent.getStringExtra(ListaTarjetasActivity.EXTRA_TERMINO);
             significadoDorso = intent.getStringExtra(ListaTarjetasActivity.EXTRA_SIGNIFICADO);
-            String idioma = intent.getStringExtra(ListaTarjetasActivity.EXTRA_IDIOMA);
-            String categoria = intent.getStringExtra(ListaTarjetasActivity.EXTRA_CATEGORIA);
-            String nivel = intent.getStringExtra(ListaTarjetasActivity.EXTRA_NIVEL);
-            String transcripcion = intent.getStringExtra(ListaTarjetasActivity.EXTRA_TRANSCRIPCION);
+            idiomaDestino = intent.getStringExtra(ListaTarjetasActivity.EXTRA_IDIOMA);
+            categoriaMazo = intent.getStringExtra(ListaTarjetasActivity.EXTRA_CATEGORIA);
+            nivelRequerido = intent.getStringExtra(ListaTarjetasActivity.EXTRA_NIVEL);
+            transcripcionAudio = intent.getStringExtra(ListaTarjetasActivity.EXTRA_TRANSCRIPCION);
             ejemploUso = intent.getStringExtra(ListaTarjetasActivity.EXTRA_EJEMPLO);
             intervaloActual = intent.getIntExtra(ListaTarjetasActivity.EXTRA_INTERVALO, 0);
             repeticionesActuales = intent.getIntExtra(ListaTarjetasActivity.EXTRA_REPETICIONES, 0);
 
-            tvDetalleMeta.setText(idioma + " - " + categoria + " - " + nivel);
-            tvDetalleTermino.setText(termino);
-            tvDetalleTranscripcion.setText(transcripcion);
+            tvDetalleMeta.setText(idiomaDestino + " - " + categoriaMazo + " - " + nivelRequerido);
+            tvDetalleTermino.setText(terminoDelantero);
+            tvDetalleTranscripcion.setText(transcripcionAudio);
         }
     }
 
@@ -135,7 +148,58 @@ public class DetalleTarjetaActivity extends AppCompatActivity {
                 guardarEvaluacion(4);
             }
         });
+
+        btnEditarTarjeta.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                abrirPantallaEdicion();
+            }
+        });
+
+        btnEliminarTarjeta.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                confirmarEliminacion();
+            }
+        });
     }
+
+    private void abrirPantallaEdicion() {
+        Intent intent = new Intent(DetalleTarjetaActivity.this, EditarTarjetaActivity.class);
+        intent.putExtra(ListaTarjetasActivity.EXTRA_ID, idItem);
+        intent.putExtra(ListaTarjetasActivity.EXTRA_TERMINO, terminoDelantero);
+        intent.putExtra(ListaTarjetasActivity.EXTRA_SIGNIFICADO, significadoDorso);
+        intent.putExtra(ListaTarjetasActivity.EXTRA_IDIOMA, idiomaDestino);
+        intent.putExtra(ListaTarjetasActivity.EXTRA_CATEGORIA, categoriaMazo);
+        intent.putExtra(ListaTarjetasActivity.EXTRA_NIVEL, nivelRequerido);
+        intent.putExtra(ListaTarjetasActivity.EXTRA_TRANSCRIPCION, transcripcionAudio);
+        intent.putExtra(ListaTarjetasActivity.EXTRA_EJEMPLO, ejemploUso);
+        startActivity(intent);
+        finish();
+    }
+
+    private void confirmarEliminacion() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(R.string.dialogo_eliminar_titulo);
+        builder.setMessage(R.string.dialogo_eliminar_mensaje);
+
+        builder.setPositiveButton(R.string.dialogo_btn_si, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                if (idItem != -1) {
+                    boolean eliminado = dbHelper.eliminarTarjeta(idItem);
+                    if (eliminado) {
+                        Toast.makeText(DetalleTarjetaActivity.this, R.string.msg_tarjeta_eliminada, Toast.LENGTH_SHORT).show();
+                        finish();
+                    }
+                }
+            }
+        });
+
+        builder.setNegativeButton(R.string.dialogo_btn_no, null);
+        builder.show();
+    }
+
     private void guardarEvaluacion(int botonPulsado) {
         String dificultad = prefsManager.getDificultadTexto();
         int nuevosDias = MotorSrs.calcularDiasProximoRepaso(intervaloActual, botonPulsado, dificultad);

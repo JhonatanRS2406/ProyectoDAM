@@ -143,6 +143,18 @@
     <string name="hint_respuesta_escritura">Escribe aquí tu respuesta</string>
     <string name="btn_comprobar_respuesta">Comprobar Respuesta</string>
 
+    <string name="titulo_editar_tarjeta">Editar Tarjeta</string>
+    <string name="subtitulo_editar_tarjeta">Modifica los datos de la tarjeta seleccionada</string>
+    <string name="btn_actualizar_tarjeta">Guardar Cambios</string>
+    <string name="btn_editar_tarjeta">Editar Tarjeta</string>
+    <string name="btn_eliminar_tarjeta">Eliminar Tarjeta</string>
+    <string name="msg_tarjeta_actualizada">Tarjeta actualizada correctamente</string>
+    <string name="msg_tarjeta_eliminada">Tarjeta eliminada </string>
+    <string name="dialogo_eliminar_titulo">Confirmar eliminación</string>
+    <string name="dialogo_eliminar_mensaje">¿Estás seguro de que deseas eliminar esta tarjeta?</string>
+    <string name="dialogo_btn_si">Sí, eliminar</string>
+    <string name="dialogo_btn_no">Cancelar</string>
+
     <string-array name="niveles_array">
         <item>Básico (A1 - A2)</item>
         <item>Intermedio (B1 - B2)</item>

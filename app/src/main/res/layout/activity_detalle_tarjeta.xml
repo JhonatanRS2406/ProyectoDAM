@@ -201,5 +201,32 @@
                 android:textSize="12sp" />
         </LinearLayout>
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnEditarTarjeta"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:text="@string/btn_editar_tarjeta"
+                android:textColor="@color/color_primario" />
+
+            <Button
+                android:id="@+id/btnEliminarTarjeta"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/srs_otra_vez"
+                android:text="@string/btn_eliminar_tarjeta"
+                android:textColor="@color/texto_blanco" />
+        </LinearLayout>
+
     </LinearLayout>
 </ScrollView>

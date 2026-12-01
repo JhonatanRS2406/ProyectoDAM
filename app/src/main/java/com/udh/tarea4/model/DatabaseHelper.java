@@ -156,4 +156,29 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.close();
         return total;
     }
+
+    public boolean actualizarTarjeta(TarjetaMemoria tarjeta) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COL_TERMINO, tarjeta.getTerminoDelantero());
+        values.put(COL_SIGNIFICADO, tarjeta.getSignificadoDorso());
+        values.put(COL_IDIOMA, tarjeta.getIdiomaDestino());
+        values.put(COL_CATEGORIA, tarjeta.getCategoriaMazo());
+        values.put(COL_NIVEL, tarjeta.getNivelRequerido());
+        values.put(COL_TRANSCRIPCION, tarjeta.getTranscripcionAudio());
+        values.put(COL_EJEMPLO, tarjeta.getEjemploUso());
+
+        int filas = db.update(TABLA_TARJETAS, values, COL_ID + " = ?",
+                new String[]{String.valueOf(tarjeta.getIdItem())});
+        db.close();
+        return filas > 0;
+    }
+
+    public boolean eliminarTarjeta(int idItem) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        int filas = db.delete(TABLA_TARJETAS, COL_ID + " = ?",
+                new String[]{String.valueOf(idItem)});
+        db.close();
+        return filas > 0;
+    }
 }
