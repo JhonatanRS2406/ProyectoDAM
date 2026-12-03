@@ -33,6 +33,8 @@ public class RegistroUsuarioActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_registro_usuario);
 
+        prefsManager = new Preferencias(this);
+
         etNombreEstudiante = findViewById(R.id.etNombreEstudiante);
         etCorreoEstudiante = findViewById(R.id.etCorreoEstudiante);
         spIdiomaDestino = findViewById(R.id.spIdiomaDestino);
